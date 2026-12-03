@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
     // Menu Kendali Aktuator (Dipegang KendaliController)
     Route::get('/aktuator', [KendaliController::class, 'index'])->name('aktuator');
     Route::post('/aktuator/{id}/toggle', [KendaliController::class, 'toggle'])->name('aktuator.toggle');
+    Route::post('/aktuator/{id}/otomatis', [KendaliController::class, 'otomatis'])->name('aktuator.otomatis');
 
     // Menu Pengaturan Ambang Batas (Dipegang BatasAmbangController)
     Route::get('/pengaturan', [BatasAmbangController::class, 'index'])->name('pengaturan');

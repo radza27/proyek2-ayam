@@ -10,7 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Alat extends Model {
     protected $table = 'alats';
     protected $primaryKey = 'id_alat';
-    protected $fillable = ['id_akun', 'nama', 'lokasi', 'status'];
+    protected $fillable = ['id_akun', 'nama', 'lokasi', 'status', 'last_seen_at'];
+    protected $casts = ['status' => 'boolean', 'last_seen_at' => 'datetime'];
 
     public function user(): BelongsTo {
         return $this->belongsTo(User::class, 'id_akun', 'id_akun');

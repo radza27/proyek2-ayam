@@ -37,9 +37,9 @@ class PrimaFarmSeeder extends Seeder {
         ]);
 
         // 4. Buat Aktuator (Sesuai Mockup Kendali Aktuator)
-        Aktuator::create(['id_alat' => $alat->id_alat, 'nama' => 'Kipas Exhaust', 'relay_code' => 'RELAY #01', 'otomatisasi' => true, 'status' => true, 'keterangan' => 'Pendingin kandang']);
-        Aktuator::create(['id_alat' => $alat->id_alat, 'nama' => 'Lampu Pemanas', 'relay_code' => 'RELAY #02', 'otomatisasi' => true, 'status' => false, 'keterangan' => 'Pemanas kandang']);
-        Aktuator::create(['id_alat' => $alat->id_alat, 'nama' => 'Atap Otomatis', 'relay_code' => 'RELAY #03', 'otomatisasi' => true, 'status' => true, 'keterangan' => 'Ventilasi tambahan']);
+        Aktuator::create(['id_alat' => $alat->id_alat, 'nama' => 'Kipas Exhaust', 'kunci' => 'fan', 'relay_code' => 'RELAY #01', 'otomatisasi' => true, 'status' => true, 'keterangan' => 'Pendingin kandang']);
+        Aktuator::create(['id_alat' => $alat->id_alat, 'nama' => 'Lampu Pemanas', 'kunci' => 'lamp', 'relay_code' => 'RELAY #02', 'otomatisasi' => true, 'status' => false, 'keterangan' => 'Pemanas kandang']);
+        Aktuator::create(['id_alat' => $alat->id_alat, 'nama' => 'Atap Otomatis', 'kunci' => 'roof', 'relay_code' => 'RELAY #03', 'otomatisasi' => true, 'status' => true, 'keterangan' => 'Ventilasi tambahan']);
 
         // 5. Buat Riwayat Sensor Log (20 data, status bervariasi: Aman / Peringatan / Kritis)
         // Format: [suhu, amonia] -> urutan dari yang TERBARU ke yang TERLAMA
