@@ -53,8 +53,8 @@ const char* CLIENT_ID_BASE = "esp32-kandang-x7k2q9";
 #define DHT_PIN     4
 #define DHT_TYPE    DHT11
 #define MQ_PIN      34
-#define RELAY_FAN   27         // IN1
-#define RELAY_LAMP  26         // IN2
+#define RELAY_FAN   26         // IN1
+#define RELAY_LAMP  27         // IN2
 #define SERVO_PIN   18
 
 const bool RELAY_ACTIVE_LOW = true;   // ubah ke false jika relay aktif HIGH
