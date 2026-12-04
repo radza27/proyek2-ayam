@@ -125,6 +125,15 @@
             </div>
         </div>
 
+        @foreach (['success' => 'success', 'error' => 'danger'] as $kunci => $warna)
+            @if(session($kunci))
+                <div class="alert alert-{{ $warna }} alert-dismissible fade show mb-4" role="alert">
+                    {{ session($kunci) }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+        @endforeach
+
         <div class="mb-4">
             <span class="badge bg-success bg-opacity-10 text-success px-2 py-1 rounded-pill small mb-1"><i class="fas fa-circle me-1" style="font-size: 6px;"></i> PERANGKAT KANDANG</span>
             <h3 class="fw-bold mb-0 text-dark">Kendali Aktuator</h3>
@@ -137,7 +146,8 @@
                     <span class="text-muted small text-uppercase fw-semibold d-block">KENDALI MANUAL</span>
                     <h4 class="fw-bold mb-0">Status Aktuator</h4>
                 </div>
-                <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill"><i class="fas fa-circle me-1" style="font-size: 6px;"></i> MODE OTOMATIS</span>
+                @php $semuaAuto = $aktuators->every(fn ($a) => $a->otomatisasi); @endphp
+                <span class="badge {{ $semuaAuto ? 'bg-success text-success' : 'bg-warning text-warning' }} bg-opacity-10 px-3 py-2 rounded-pill"><i class="fas fa-circle me-1" style="font-size: 6px;"></i> {{ $semuaAuto ? 'MODE OTOMATIS' : 'ADA AKTUATOR MANUAL' }}</span>
             </div>
 
             <div class="row g-4 mb-4">
@@ -147,7 +157,10 @@
                         <div class="p-4 border rounded-4 bg-light shadow-sm d-flex flex-column justify-content-between" style="height: 180px;">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success"><i class="fas fa-power-off fa-lg"></i></div>
-                                <span class="badge bg-secondary bg-opacity-25 text-dark small px-2 py-1">{{ $akt->relay_code ?? 'RELAY' }}</span>
+                                <div class="d-flex gap-1">
+                                    <span class="badge {{ $akt->otomatisasi ? 'bg-success' : 'bg-warning text-dark' }} small px-2 py-1">{{ $akt->otomatisasi ? 'AUTO' : 'MANUAL' }}</span>
+                                    <span class="badge bg-secondary bg-opacity-25 text-dark small px-2 py-1">{{ $akt->relay_code ?? 'RELAY' }}</span>
+                                </div>
                             </div>
                             <div>
                                 <h5 class="fw-bold mb-1 text-dark">{{ $akt->nama }}</h5>
@@ -157,12 +170,20 @@
                                 <span class="small fw-semibold {{ $akt->status ? 'text-success' : 'text-muted' }}">
                                     <i class="fas fa-circle me-1" style="font-size: 6px;"></i> {{ $akt->status ? 'Beroperasi (ON)' : 'Standby (OFF)' }}
                                 </span>
-                                <form action="{{ route('aktuator.toggle', $akt->id_aktuator) }}" method="POST">
-                                    @csrf
-                                    <div class="form-check form-switch m-0 fs-5">
-                                        <input class="form-check-input" type="checkbox" role="switch" {{ $akt->status ? 'checked' : '' }} onChange="this.form.submit()" style="cursor: pointer;">
-                                    </div>
-                                </form>
+                                <div class="d-flex align-items-center gap-2">
+                                    @unless($akt->otomatisasi)
+                                        <form action="{{ route('aktuator.otomatis', $akt->id_aktuator) }}" method="POST" class="m-0">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-outline-success rounded-pill py-0 px-2" style="font-size: 11px;" title="Kembalikan ke kontrol otomatis">Auto</button>
+                                        </form>
+                                    @endunless
+                                    <form action="{{ route('aktuator.toggle', $akt->id_aktuator) }}" method="POST" class="m-0">
+                                        @csrf
+                                        <div class="form-check form-switch m-0 fs-5">
+                                            <input class="form-check-input" type="checkbox" role="switch" {{ $akt->status ? 'checked' : '' }} onChange="this.form.submit()" style="cursor: pointer;">
+                                        </div>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -171,7 +192,7 @@
                 @endforelse
             </div>
 
-            <div class="alert alert-light border small text-muted mb-0"><i class="fas fa-info-circle me-1 text-primary"></i> Sistem menyesuaikan aktuator berdasarkan ambang batas sensor secara otomatis.</div>
+            <div class="alert alert-light border small text-muted mb-0"><i class="fas fa-info-circle me-1 text-primary"></i> Aktuator berstatus AUTO diatur ESP32 berdasarkan ambang batas. Menggeser saklar berarti kendali manual; tekan "Auto" untuk mengembalikannya.</div>
         </div>
     </div>
 </body>

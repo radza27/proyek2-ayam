@@ -1,0 +1,9 @@
+# Tambahkan ke .env (dan .env.example tanpa nilai rahasia)
+MQTT_HOST=xxxxxxxxxxxx.s1.eu.hivemq.cloud
+MQTT_PORT=8883
+MQTT_USERNAME=username_hivemq_untuk_laravel
+MQTT_PASSWORD=password_hivemq_untuk_laravel
+MQTT_USE_TLS=true
+MQTT_CLIENT_ID=laravel-primafarm
+MQTT_TOPIC_PREFIX=kandang
+MQTT_LOG_INTERVAL=60
